@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import ChampionGrid from './components/ChampionGrid.jsx'
+import CompPanel from './components/CompPanel.jsx'
 import DraftBoard from './components/DraftBoard.jsx'
+import ExportModal from './components/ExportModal.jsx'
 import SeriesHistory from './components/SeriesHistory.jsx'
 import champions from './data/champions.json'
 import { chooseBotChampion } from './logic/botAi.js'
@@ -17,6 +19,7 @@ import {
   undoDraftStep,
   undoToSide,
 } from './logic/draftEngine.js'
+import { hasAnyDraftAction } from './logic/exportDraft.js'
 
 const BASE_URL = import.meta.env.BASE_URL
 const FORMAT_KEYS = Object.keys(SERIES_FORMATS)
@@ -30,6 +33,7 @@ export default function App() {
   const [completedGames, setCompletedGames] = useState([])
   const [draftState, setDraftState] = useState(createInitialDraftState)
   const [selectedChampionId, setSelectedChampionId] = useState(null)
+  const [isExportOpen, setIsExportOpen] = useState(false)
 
   const championsById = useMemo(
     () => Object.fromEntries(champions.map((champ) => [champ.id, champ])),
@@ -58,6 +62,8 @@ export default function App() {
       : null
 
   const canUndo = draftState.history.length > 0
+  const canExport = hasAnyDraftAction(draftState, completedGames)
+  const gameCompleted = isDraftComplete(draftState)
 
   useEffect(() => {
     if (!isBotTurn) return undefined
@@ -251,6 +257,18 @@ export default function App() {
             {/* Game / Series Actions */}
             <button
               type="button"
+              disabled={!canExport}
+              onClick={() => setIsExportOpen(true)}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                canExport && gameCompleted
+                  ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30 shadow-[0_0_16px_-4px_rgba(16,185,129,0.45)]'
+                  : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500 hover:bg-slate-800'
+              }`}
+            >
+              Export Draft
+            </button>
+            <button
+              type="button"
               disabled={!canUndo}
               onClick={handleUndo}
               className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
@@ -303,12 +321,26 @@ export default function App() {
           />
         </DraftBoard>
 
+        <CompPanel draftState={draftState} championsById={championsById} />
+
         <SeriesHistory
           completedGames={completedGames}
           championsById={championsById}
           fearlessEnabled={fearlessEnabled}
         />
       </main>
+
+      <ExportModal
+        isOpen={isExportOpen}
+        onClose={() => setIsExportOpen(false)}
+        seriesFormat={seriesFormat}
+        fearlessEnabled={fearlessEnabled}
+        isBotMode={isBotMode}
+        completedGames={completedGames}
+        draftState={draftState}
+        currentGame={currentGame}
+        championsById={championsById}
+      />
     </div>
   )
 }

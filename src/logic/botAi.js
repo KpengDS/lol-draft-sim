@@ -1,4 +1,6 @@
-const ALL_ROLES = ['Top', 'Jungle', 'Mid', 'Bot', 'Support']
+import { getMaxRoleCoverage } from './roleCoverage.js'
+
+export { getMaxRoleCoverage }
 
 const HIGH_IMPACT_TAG_SCORES = {
   Engage: 4,
@@ -11,31 +13,6 @@ const HIGH_IMPACT_TAG_SCORES = {
   Burst: 2,
   Assassin: 2,
   Scaling: 2,
-}
-
-/**
- * Compute the maximum number of distinct standard roles covered by a list of champions.
- */
-export function getMaxRoleCoverage(pickedChamps) {
-  if (pickedChamps.length === 0) return 0
-
-  function backtrack(index, usedRoles) {
-    if (index >= pickedChamps.length) return usedRoles.size
-
-    // Option 1: assign this champion to an available role it plays
-    let best = backtrack(index + 1, usedRoles)
-    for (const role of pickedChamps[index].roles) {
-      if (!usedRoles.has(role) && ALL_ROLES.includes(role)) {
-        usedRoles.add(role)
-        const count = backtrack(index + 1, usedRoles)
-        if (count > best) best = count
-        usedRoles.delete(role)
-      }
-    }
-    return best
-  }
-
-  return backtrack(0, new Set())
 }
 
 function getDamageCounts(pickedChamps) {
