@@ -1,0 +1,548 @@
+[
+  {
+    "id": "Aatrox",
+    "name": "Aatrox",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Frontline", "Sustain"]
+  },
+  {
+    "id": "Ahri",
+    "name": "Ahri",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Burst", "CC", "Utility"]
+  },
+  {
+    "id": "Akali",
+    "name": "Akali",
+    "roles": ["Mid", "Top"],
+    "damageType": "AP",
+    "tags": ["Assassin", "Burst", "Dive"]
+  },
+  {
+    "id": "Alistar",
+    "name": "Alistar",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC", "Peel"]
+  },
+  {
+    "id": "Amumu",
+    "name": "Amumu",
+    "roles": ["Jungle", "Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Aphelios",
+    "name": "Aphelios",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Hypercarry", "Scaling"]
+  },
+  {
+    "id": "Ashe",
+    "name": "Ashe",
+    "roles": ["Bot", "Support"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Utility", "Engage", "CC"]
+  },
+  {
+    "id": "Azir",
+    "name": "Azir",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Hypercarry", "Scaling", "Engage"]
+  },
+  {
+    "id": "Bard",
+    "name": "Bard",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Utility", "Engage", "CC"]
+  },
+  {
+    "id": "Brand",
+    "name": "Brand",
+    "roles": ["Jungle", "Support", "Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Poke", "Burst"]
+  },
+  {
+    "id": "Braum",
+    "name": "Braum",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Peel", "CC"]
+  },
+  {
+    "id": "Caitlyn",
+    "name": "Caitlyn",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Poke", "Scaling"]
+  },
+  {
+    "id": "Camille",
+    "name": "Camille",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Dive", "Splitpush", "Engage"]
+  },
+  {
+    "id": "Corki",
+    "name": "Corki",
+    "roles": ["Mid", "Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Poke", "Burst"]
+  },
+  {
+    "id": "Darius",
+    "name": "Darius",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Frontline"]
+  },
+  {
+    "id": "Draven",
+    "name": "Draven",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Burst"]
+  },
+  {
+    "id": "Ezreal",
+    "name": "Ezreal",
+    "roles": ["Bot"],
+    "damageType": "Mixed",
+    "tags": ["Marksman", "Poke"]
+  },
+  {
+    "id": "Fiora",
+    "name": "Fiora",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Splitpush"]
+  },
+  {
+    "id": "Gnar",
+    "name": "Gnar",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Engage", "Frontline", "CC"]
+  },
+  {
+    "id": "Gragas",
+    "name": "Gragas",
+    "roles": ["Top", "Jungle"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Graves",
+    "name": "Graves",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Bruiser", "Burst"]
+  },
+  {
+    "id": "Gwen",
+    "name": "Gwen",
+    "roles": ["Top"],
+    "damageType": "AP",
+    "tags": ["Bruiser", "Splitpush", "Scaling"]
+  },
+  {
+    "id": "Hwei",
+    "name": "Hwei",
+    "roles": ["Mid", "Support"],
+    "damageType": "AP",
+    "tags": ["Mage", "Poke", "Utility", "CC"]
+  },
+  {
+    "id": "Janna",
+    "name": "Janna",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Enchanter", "Peel", "Utility"]
+  },
+  {
+    "id": "JarvanIV",
+    "name": "Jarvan IV",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Engage", "Frontline", "CC"]
+  },
+  {
+    "id": "Jax",
+    "name": "Jax",
+    "roles": ["Top", "Jungle"],
+    "damageType": "Mixed",
+    "tags": ["Bruiser", "Splitpush", "Dive"]
+  },
+  {
+    "id": "Jayce",
+    "name": "Jayce",
+    "roles": ["Top", "Mid"],
+    "damageType": "AD",
+    "tags": ["Poke", "Burst"]
+  },
+  {
+    "id": "Jhin",
+    "name": "Jhin",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Utility", "Poke", "CC"]
+  },
+  {
+    "id": "Jinx",
+    "name": "Jinx",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Hypercarry", "Scaling"]
+  },
+  {
+    "id": "KSante",
+    "name": "K'Sante",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Tank", "Frontline", "Peel", "CC"]
+  },
+  {
+    "id": "Kaisa",
+    "name": "Kai'Sa",
+    "roles": ["Bot"],
+    "damageType": "Mixed",
+    "tags": ["Marksman", "Hypercarry", "Dive", "Scaling"]
+  },
+  {
+    "id": "Kalista",
+    "name": "Kalista",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Utility", "Engage"]
+  },
+  {
+    "id": "Karma",
+    "name": "Karma",
+    "roles": ["Support", "Mid"],
+    "damageType": "AP",
+    "tags": ["Enchanter", "Poke", "Utility"]
+  },
+  {
+    "id": "Karthus",
+    "name": "Karthus",
+    "roles": ["Jungle"],
+    "damageType": "AP",
+    "tags": ["Mage", "Scaling", "Burst"]
+  },
+  {
+    "id": "Kennen",
+    "name": "Kennen",
+    "roles": ["Top"],
+    "damageType": "AP",
+    "tags": ["Engage", "CC", "Burst"]
+  },
+  {
+    "id": "Khazix",
+    "name": "Kha'Zix",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Assassin", "Burst"]
+  },
+  {
+    "id": "Leblanc",
+    "name": "LeBlanc",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Assassin", "Burst", "Poke"]
+  },
+  {
+    "id": "LeeSin",
+    "name": "Lee Sin",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Dive", "Engage"]
+  },
+  {
+    "id": "Leona",
+    "name": "Leona",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Lillia",
+    "name": "Lillia",
+    "roles": ["Jungle"],
+    "damageType": "AP",
+    "tags": ["Bruiser", "Scaling", "CC"]
+  },
+  {
+    "id": "Lissandra",
+    "name": "Lissandra",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Engage", "CC", "Burst"]
+  },
+  {
+    "id": "Lucian",
+    "name": "Lucian",
+    "roles": ["Bot", "Mid"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Burst"]
+  },
+  {
+    "id": "Lulu",
+    "name": "Lulu",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Enchanter", "Peel", "Utility"]
+  },
+  {
+    "id": "Malphite",
+    "name": "Malphite",
+    "roles": ["Top"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Maokai",
+    "name": "Maokai",
+    "roles": ["Jungle", "Support", "Top"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC", "Utility"]
+  },
+  {
+    "id": "MissFortune",
+    "name": "Miss Fortune",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Burst", "Poke"]
+  },
+  {
+    "id": "Nami",
+    "name": "Nami",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Enchanter", "Utility", "CC"]
+  },
+  {
+    "id": "Nautilus",
+    "name": "Nautilus",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Nidalee",
+    "name": "Nidalee",
+    "roles": ["Jungle"],
+    "damageType": "AP",
+    "tags": ["Assassin", "Poke", "Utility"]
+  },
+  {
+    "id": "Nocturne",
+    "name": "Nocturne",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Assassin", "Dive", "Engage"]
+  },
+  {
+    "id": "Orianna",
+    "name": "Orianna",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Utility", "CC", "Scaling"]
+  },
+  {
+    "id": "Ornn",
+    "name": "Ornn",
+    "roles": ["Top"],
+    "damageType": "Mixed",
+    "tags": ["Tank", "Frontline", "Engage", "CC", "Utility"]
+  },
+  {
+    "id": "Poppy",
+    "name": "Poppy",
+    "roles": ["Jungle", "Top", "Support"],
+    "damageType": "AD",
+    "tags": ["Tank", "Frontline", "Peel", "CC"]
+  },
+  {
+    "id": "Rakan",
+    "name": "Rakan",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Engage", "Utility", "CC", "Peel"]
+  },
+  {
+    "id": "Rell",
+    "name": "Rell",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Renata",
+    "name": "Renata Glasc",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Enchanter", "Peel", "Utility", "CC"]
+  },
+  {
+    "id": "Renekton",
+    "name": "Renekton",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Frontline", "Dive"]
+  },
+  {
+    "id": "Rumble",
+    "name": "Rumble",
+    "roles": ["Top", "Mid"],
+    "damageType": "AP",
+    "tags": ["Bruiser", "Burst", "Control"]
+  },
+  {
+    "id": "Sejuani",
+    "name": "Sejuani",
+    "roles": ["Jungle"],
+    "damageType": "AP",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Sion",
+    "name": "Sion",
+    "roles": ["Top"],
+    "damageType": "AD",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Sivir",
+    "name": "Sivir",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Hypercarry", "Utility", "Scaling"]
+  },
+  {
+    "id": "Skarner",
+    "name": "Skarner",
+    "roles": ["Jungle", "Top"],
+    "damageType": "AD",
+    "tags": ["Tank", "Frontline", "Engage", "CC"]
+  },
+  {
+    "id": "Sylas",
+    "name": "Sylas",
+    "roles": ["Mid", "Top"],
+    "damageType": "AP",
+    "tags": ["Bruiser", "Dive", "Burst"]
+  },
+  {
+    "id": "Syndra",
+    "name": "Syndra",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Burst", "CC"]
+  },
+  {
+    "id": "Taliyah",
+    "name": "Taliyah",
+    "roles": ["Mid", "Jungle"],
+    "damageType": "AP",
+    "tags": ["Mage", "Utility", "CC"]
+  },
+  {
+    "id": "Thresh",
+    "name": "Thresh",
+    "roles": ["Support"],
+    "damageType": "AP",
+    "tags": ["Tank", "Engage", "Peel", "Utility", "CC"]
+  },
+  {
+    "id": "Tristana",
+    "name": "Tristana",
+    "roles": ["Mid", "Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Hypercarry", "Burst"]
+  },
+  {
+    "id": "TwistedFate",
+    "name": "Twisted Fate",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Utility", "CC"]
+  },
+  {
+    "id": "Varus",
+    "name": "Varus",
+    "roles": ["Bot"],
+    "damageType": "Mixed",
+    "tags": ["Marksman", "Poke", "Engage", "CC"]
+  },
+  {
+    "id": "Vi",
+    "name": "Vi",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Engage", "Dive", "CC"]
+  },
+  {
+    "id": "Viego",
+    "name": "Viego",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Dive"]
+  },
+  {
+    "id": "Viktor",
+    "name": "Viktor",
+    "roles": ["Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Scaling", "Poke"]
+  },
+  {
+    "id": "MonkeyKing",
+    "name": "Wukong",
+    "roles": ["Jungle", "Top"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Engage", "Dive", "CC"]
+  },
+  {
+    "id": "Xayah",
+    "name": "Xayah",
+    "roles": ["Bot"],
+    "damageType": "AD",
+    "tags": ["Marksman", "Hypercarry", "Peel"]
+  },
+  {
+    "id": "XinZhao",
+    "name": "Xin Zhao",
+    "roles": ["Jungle"],
+    "damageType": "AD",
+    "tags": ["Bruiser", "Frontline", "Dive"]
+  },
+  {
+    "id": "Yone",
+    "name": "Yone",
+    "roles": ["Mid", "Top"],
+    "damageType": "Mixed",
+    "tags": ["Assassin", "Bruiser", "Engage", "Scaling"]
+  },
+  {
+    "id": "Zed",
+    "name": "Zed",
+    "roles": ["Mid"],
+    "damageType": "AD",
+    "tags": ["Assassin", "Burst", "Splitpush"]
+  },
+  {
+    "id": "Ziggs",
+    "name": "Ziggs",
+    "roles": ["Bot", "Mid"],
+    "damageType": "AP",
+    "tags": ["Mage", "Poke"]
+  }
+]
