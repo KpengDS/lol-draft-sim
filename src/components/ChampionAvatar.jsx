@@ -1,6 +1,5 @@
 import { useState } from 'react'
-
-const DDRAGON_VERSION = '14.23.1'
+import { DDRAGON_VERSION } from '../data/ddragonVersion.js'
 
 const SIZE_CLASSES = {
   xs: 'h-8 w-8 text-[10px]',
