@@ -30,9 +30,22 @@ export const DRAFT_SEQUENCE = [
 
 export const TOTAL_DRAFT_STEPS = DRAFT_SEQUENCE.length
 
+export const SERIES_FORMATS = {
+  BO1: 1,
+  BO3: 3,
+  BO5: 5,
+}
+
 const SLOT_FIELD_BY_STEP = {
   blue: { ban: 'blueBans', pick: 'bluePicks' },
   red: { ban: 'redBans', pick: 'redPicks' },
+}
+
+/**
+ * Return the maximum number of games for a series format.
+ */
+export function getMaxGames(seriesFormat) {
+  return SERIES_FORMATS[seriesFormat] ?? 1
 }
 
 /**
@@ -80,10 +93,28 @@ export function getUnavailableChampionIds(state) {
 }
 
 /**
- * Lock in a champion for the current draft step.
- * Returns a new state object, or the unchanged state if the action is invalid.
+ * Collect all champion IDs locked by Fearless Draft from completed games in the series.
  */
-export function lockInChampion(state, championId) {
+export function getFearlessLockedIds(completedGames, fearlessEnabled) {
+  const locked = new Set()
+  if (!fearlessEnabled) return locked
+
+  for (const game of completedGames) {
+    for (const champId of game.bluePicks) {
+      if (champId) locked.add(champId)
+    }
+    for (const champId of game.redPicks) {
+      if (champId) locked.add(champId)
+    }
+  }
+  return locked
+}
+
+/**
+ * Lock in a champion for the current draft step.
+ * Optionally accepts extraBlockedIds (such as Fearless Draft locked IDs).
+ */
+export function lockInChampion(state, championId, extraBlockedIds = null) {
   if (!championId) return state
 
   const turn = getCurrentTurn(state)
@@ -91,6 +122,7 @@ export function lockInChampion(state, championId) {
 
   const unavailable = getUnavailableChampionIds(state)
   if (unavailable.has(championId)) return state
+  if (extraBlockedIds?.has(championId)) return state
 
   const targetField = SLOT_FIELD_BY_STEP[turn.side][turn.action]
   const nextSlots = [...state[targetField]]
@@ -123,6 +155,19 @@ export function undoDraftStep(state) {
     ...previous,
     history: state.history.slice(0, -1),
   }
+}
+
+/**
+ * Revert steps until it is targetSide's turn again (used in vs Bot mode).
+ */
+export function undoToSide(state, targetSide = 'blue') {
+  if (state.history.length === 0) return state
+
+  let next = undoDraftStep(state)
+  while (next.history.length > 0 && getCurrentTurn(next)?.side !== targetSide) {
+    next = undoDraftStep(next)
+  }
+  return next
 }
 
 /**

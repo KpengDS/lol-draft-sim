@@ -36,23 +36,51 @@ const DAMAGE_BADGE = {
   Mixed: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
 }
 
-function TurnBanner({ currentTurn, currentStep }) {
+function TurnBanner({
+  currentTurn,
+  currentStep,
+  currentGame,
+  maxGames,
+  fearlessEnabled,
+  isBotTurn,
+  onNextGame,
+  onResetSeries,
+}) {
+  const hasNextGame = currentGame < maxGames
+
   if (!currentTurn) {
     return (
-      <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-amber-500/40 bg-gradient-to-r from-slate-900 via-[#141a29] to-slate-900 px-5 py-3.5 sm:flex-row">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-gradient-to-r from-slate-900 via-[#141a29] to-slate-900 px-5 py-3.5 sm:flex-row">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-amber-300">
-            Completed
+          <span className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            Game {currentGame} / {maxGames}
           </span>
-          <span className="text-slate-600">|</span>
           <h2 className="text-base font-extrabold tracking-wide text-white sm:text-lg">
-            DRAFT COMPLETE — ALL 20 STEPS LOCKED
+            {hasNextGame
+              ? `GAME ${currentGame} COMPLETE`
+              : `SERIES COMPLETE — ALL ${maxGames} GAME${maxGames > 1 ? 'S' : ''} DRAFTED`}
           </h2>
         </div>
-        <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300">
-          {TOTAL_DRAFT_STEPS} / {TOTAL_DRAFT_STEPS}
-        </span>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {hasNextGame && (
+            <button
+              type="button"
+              onClick={onNextGame}
+              className="rounded-lg bg-amber-400 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-950 transition hover:bg-amber-300 shadow-[0_0_20px_-4px_rgba(251,191,36,0.45)]"
+            >
+              Next Game (Game {currentGame + 1}) &rarr;
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onResetSeries}
+            className="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+          >
+            Reset Series
+          </button>
+        </div>
       </div>
     )
   }
@@ -63,8 +91,13 @@ function TurnBanner({ currentTurn, currentStep }) {
     <div
       className={`flex flex-col items-center justify-between gap-2 rounded-xl border px-5 py-3.5 transition-all sm:flex-row ${theme.activeBanner}`}
     >
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         <span className={`h-2.5 w-2.5 animate-pulse rounded-full ${theme.accentDot}`} />
+        {maxGames > 1 && (
+          <span className="rounded border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-200">
+            Game {currentGame} / {maxGames}
+          </span>
+        )}
         <span
           className={`rounded border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${theme.activeBadge}`}
         >
@@ -73,8 +106,19 @@ function TurnBanner({ currentTurn, currentStep }) {
         <h2 className="text-base font-extrabold tracking-wide text-white sm:text-lg">
           {currentTurn.label}
         </h2>
+        {isBotTurn && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
+            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-rose-400" />
+            Bot thinking...
+          </span>
+        )}
       </div>
       <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+        {fearlessEnabled && maxGames > 1 && (
+          <span className="rounded border border-purple-500/40 bg-purple-500/15 px-2 py-0.5 text-[11px] font-bold text-purple-300">
+            Fearless ON
+          </span>
+        )}
         <span>
           Step {currentStep + 1} / {TOTAL_DRAFT_STEPS}
         </span>
@@ -149,7 +193,14 @@ function BanSlotsRow({ bans, side, currentTurn, championsById, selectedChampion 
   )
 }
 
-function PickSlotsList({ picks, side, currentTurn, championsById, selectedChampion }) {
+function PickSlotsList({
+  picks,
+  side,
+  currentTurn,
+  championsById,
+  selectedChampion,
+  isBotTurn,
+}) {
   const theme = SIDE_THEMES[side]
 
   return (
@@ -164,7 +215,7 @@ function PickSlotsList({ picks, side, currentTurn, championsById, selectedChampi
           currentTurn?.side === side &&
           currentTurn?.action === 'pick' &&
           currentTurn?.slotIndex === idx
-        const previewChamp = !champ && isActive ? selectedChampion : null
+        const previewChamp = !champ && isActive && !isBotTurn ? selectedChampion : null
         const displayChamp = champ ?? previewChamp
 
         return (
@@ -221,7 +272,11 @@ function PickSlotsList({ picks, side, currentTurn, championsById, selectedChampi
               ) : (
                 <div className="flex flex-col">
                   <span className="text-xs font-semibold text-slate-500">
-                    {isActive ? 'Selecting Champion...' : `Pick ${idx + 1}`}
+                    {isActive
+                      ? isBotTurn && side === 'red'
+                        ? 'Bot thinking...'
+                        : 'Selecting Champion...'
+                      : `Pick ${idx + 1}`}
                   </span>
                   <span className="text-[11px] text-slate-600">
                     {isActive ? 'Choose from pool' : 'Empty slot'}
@@ -236,7 +291,16 @@ function PickSlotsList({ picks, side, currentTurn, championsById, selectedChampi
   )
 }
 
-function TeamPanel({ side, bans, picks, currentTurn, championsById, selectedChampion }) {
+function TeamPanel({
+  side,
+  bans,
+  picks,
+  currentTurn,
+  championsById,
+  selectedChampion,
+  isBotMode,
+  isBotTurn,
+}) {
   const theme = SIDE_THEMES[side]
   const isTurn = currentTurn?.side === side
 
@@ -251,10 +315,15 @@ function TeamPanel({ side, bans, picks, currentTurn, championsById, selectedCham
           <h3 className={`text-sm font-extrabold uppercase tracking-wider ${theme.titleText}`}>
             {theme.title}
           </h3>
+          {side === 'red' && isBotMode && (
+            <span className="rounded border border-rose-500/30 bg-rose-950/60 px-1.5 py-0.5 text-[10px] font-bold uppercase text-rose-300">
+              Bot
+            </span>
+          )}
         </div>
         {isTurn && (
           <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${theme.activeBadge}`}>
-            {currentTurn.action}ing
+            {side === 'red' && isBotTurn ? 'Thinking...' : `${currentTurn.action}ing`}
           </span>
         )}
       </div>
@@ -264,7 +333,7 @@ function TeamPanel({ side, bans, picks, currentTurn, championsById, selectedCham
         side={side}
         currentTurn={currentTurn}
         championsById={championsById}
-        selectedChampion={selectedChampion}
+        selectedChampion={isBotTurn ? null : selectedChampion}
       />
 
       <PickSlotsList
@@ -273,6 +342,7 @@ function TeamPanel({ side, bans, picks, currentTurn, championsById, selectedCham
         currentTurn={currentTurn}
         championsById={championsById}
         selectedChampion={selectedChampion}
+        isBotTurn={isBotTurn}
       />
     </section>
   )
@@ -283,11 +353,27 @@ export default function DraftBoard({
   currentTurn,
   championsById,
   selectedChampion,
+  currentGame = 1,
+  maxGames = 1,
+  fearlessEnabled = false,
+  isBotMode = false,
+  isBotTurn = false,
+  onNextGame,
+  onResetSeries,
   children,
 }) {
   return (
     <div className="flex flex-col gap-4">
-      <TurnBanner currentTurn={currentTurn} currentStep={draftState.currentStep} />
+      <TurnBanner
+        currentTurn={currentTurn}
+        currentStep={draftState.currentStep}
+        currentGame={currentGame}
+        maxGames={maxGames}
+        fearlessEnabled={fearlessEnabled}
+        isBotTurn={isBotTurn}
+        onNextGame={onNextGame}
+        onResetSeries={onResetSeries}
+      />
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[270px_minmax(0,1fr)_270px] xl:grid-cols-[300px_minmax(0,1fr)_300px]">
         <TeamPanel
@@ -297,6 +383,8 @@ export default function DraftBoard({
           currentTurn={currentTurn}
           championsById={championsById}
           selectedChampion={selectedChampion}
+          isBotMode={isBotMode}
+          isBotTurn={isBotTurn}
         />
 
         <div className="min-w-0">{children}</div>
@@ -308,6 +396,8 @@ export default function DraftBoard({
           currentTurn={currentTurn}
           championsById={championsById}
           selectedChampion={selectedChampion}
+          isBotMode={isBotMode}
+          isBotTurn={isBotTurn}
         />
       </div>
     </div>

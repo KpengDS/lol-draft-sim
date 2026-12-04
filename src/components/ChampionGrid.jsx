@@ -2,8 +2,12 @@ import { useMemo, useState } from 'react'
 import ChampionAvatar from './ChampionAvatar.jsx'
 
 const ROLE_TABS = ['All', 'Top', 'Jungle', 'Mid', 'Bot', 'Support']
+const EMPTY_SET = new Set()
 
-function getLockButtonStyle(currentTurn, disabled) {
+function getLockButtonStyle(currentTurn, disabled, isBotTurn) {
+  if (isBotTurn) {
+    return 'bg-rose-500/15 text-rose-300 border-rose-500/40 cursor-wait'
+  }
   if (disabled || !currentTurn) {
     return 'bg-slate-800 text-slate-500 border-slate-700 cursor-not-allowed'
   }
@@ -19,8 +23,10 @@ function getLockButtonStyle(currentTurn, disabled) {
 export default function ChampionGrid({
   champions,
   unavailableIds,
+  fearlessLockedIds = EMPTY_SET,
   selectedChampion,
   currentTurn,
+  isBotTurn = false,
   onSelectChampion,
   onLockIn,
 }) {
@@ -37,15 +43,21 @@ export default function ChampionGrid({
   }, [champions, activeRole, searchQuery])
 
   const isDraftDone = !currentTurn
-  const isSelectedUnavailable =
-    selectedChampion && unavailableIds.has(selectedChampion.id)
-  const canLockIn = Boolean(currentTurn && selectedChampion && !isSelectedUnavailable)
+  const isSelectedBlocked =
+    selectedChampion &&
+    (unavailableIds.has(selectedChampion.id) ||
+      fearlessLockedIds.has(selectedChampion.id))
+  const canLockIn = Boolean(
+    currentTurn && !isBotTurn && selectedChampion && !isSelectedBlocked,
+  )
 
   const lockButtonLabel = isDraftDone
     ? 'Draft Complete'
-    : selectedChampion
-      ? `Lock In ${currentTurn.action === 'ban' ? 'Ban' : 'Pick'}: ${selectedChampion.name}`
-      : `Select a Champion to ${currentTurn.action === 'ban' ? 'Ban' : 'Pick'}`
+    : isBotTurn
+      ? 'Bot Thinking...'
+      : selectedChampion
+        ? `Lock In ${currentTurn.action === 'ban' ? 'Ban' : 'Pick'}: ${selectedChampion.name}`
+        : `Select a Champion to ${currentTurn.action === 'ban' ? 'Ban' : 'Pick'}`
 
   return (
     <section
@@ -75,9 +87,16 @@ export default function ChampionGrid({
               </button>
             )}
           </div>
-          <span className="shrink-0 text-xs font-medium text-slate-400">
-            {filteredChampions.length} / {champions.length} shown
-          </span>
+          <div className="flex shrink-0 items-center gap-2 text-xs font-medium text-slate-400">
+            {fearlessLockedIds.size > 0 && (
+              <span className="rounded border border-purple-500/40 bg-purple-500/15 px-2 py-0.5 text-[11px] font-semibold text-purple-300">
+                {fearlessLockedIds.size} Fearless Locked
+              </span>
+            )}
+            <span>
+              {filteredChampions.length} / {champions.length} shown
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by role">
@@ -124,9 +143,11 @@ export default function ChampionGrid({
         ) : (
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-5 xl:grid-cols-6">
             {filteredChampions.map((champ) => {
-              const isUnavailable = unavailableIds.has(champ.id)
+              const isCurrentUnavailable = unavailableIds.has(champ.id)
+              const isFearlessLocked = fearlessLockedIds.has(champ.id)
               const isSelected = selectedChampion?.id === champ.id
-              const disabled = isUnavailable || isDraftDone
+              const disabled =
+                isCurrentUnavailable || isFearlessLocked || isDraftDone || isBotTurn
 
               return (
                 <button
@@ -140,32 +161,48 @@ export default function ChampionGrid({
                     }
                   }}
                   title={
-                    isUnavailable
-                      ? `${champ.name} (Unavailable)`
-                      : `${champ.name} — ${champ.roles.join('/')} (${champ.damageType})`
+                    isFearlessLocked
+                      ? `${champ.name} (Fearless Locked — picked in an earlier game)`
+                      : isCurrentUnavailable
+                        ? `${champ.name} (Unavailable in current game)`
+                        : `${champ.name} — ${champ.roles.join('/')} (${champ.damageType})`
                   }
-                  className={`group flex flex-col items-center gap-1.5 rounded-lg border p-2 text-center transition ${
-                    isUnavailable
-                      ? 'cursor-not-allowed border-slate-800/50 bg-slate-950/50 opacity-35 grayscale'
-                      : isDraftDone
-                        ? 'cursor-default border-slate-800/80 bg-slate-900/40 opacity-75'
-                        : isSelected
-                          ? 'border-amber-400 bg-amber-400/15 ring-2 ring-amber-400/40'
-                          : 'border-slate-800/90 bg-slate-900/60 hover:border-slate-600 hover:bg-slate-800/80'
+                  className={`group relative flex flex-col items-center gap-1.5 rounded-lg border p-2 text-center transition ${
+                    isFearlessLocked
+                      ? 'cursor-not-allowed border-purple-500/40 bg-purple-950/20 opacity-55'
+                      : isCurrentUnavailable
+                        ? 'cursor-not-allowed border-slate-800/50 bg-slate-950/50 opacity-35 grayscale'
+                        : isDraftDone || isBotTurn
+                          ? 'cursor-default border-slate-800/80 bg-slate-900/40 opacity-75'
+                          : isSelected
+                            ? 'border-amber-400 bg-amber-400/15 ring-2 ring-amber-400/40'
+                            : 'border-slate-800/90 bg-slate-900/60 hover:border-slate-600 hover:bg-slate-800/80'
                   }`}
                 >
+                  {isFearlessLocked && (
+                    <span className="absolute right-1 top-1 z-10 rounded border border-purple-400/50 bg-purple-950/90 px-1 py-0.2 text-[8px] font-bold uppercase tracking-wider text-purple-300">
+                      Fearless
+                    </span>
+                  )}
                   <ChampionAvatar
                     champion={champ}
                     size="lg"
+                    dimmed={isFearlessLocked}
                     className={
-                      isSelected
-                        ? 'border-amber-400'
-                        : 'group-hover:border-slate-500'
+                      isFearlessLocked
+                        ? 'border-purple-500/40'
+                        : isSelected
+                          ? 'border-amber-400'
+                          : 'group-hover:border-slate-500'
                     }
                   />
                   <span
                     className={`w-full truncate text-[11px] font-semibold ${
-                      isSelected ? 'text-amber-300' : 'text-slate-200'
+                      isFearlessLocked
+                        ? 'text-purple-300/80'
+                        : isSelected
+                          ? 'text-amber-300'
+                          : 'text-slate-200'
                     }`}
                   >
                     {champ.name}
@@ -178,9 +215,14 @@ export default function ChampionGrid({
       </div>
 
       {/* Lock In Action Bar */}
-      <div className="flex flex-col gap-3 border-t border-slate-800/90 bg-[#0b101d] p-4 sm:flex-row sm:items-center sm:justify-between rounded-b-xl">
+      <div className="flex flex-col gap-3 rounded-b-xl border-t border-slate-800/90 bg-[#0b101d] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
-          {selectedChampion && !isDraftDone ? (
+          {isBotTurn ? (
+            <div className="flex items-center gap-2.5 text-xs font-medium text-rose-300">
+              <span className="h-2.5 w-2.5 animate-ping rounded-full bg-rose-400" />
+              <span>Red Side Bot is evaluating picks and bans...</span>
+            </div>
+          ) : selectedChampion && !isDraftDone ? (
             <>
               <ChampionAvatar champion={selectedChampion} size="sm" />
               <div className="min-w-0">
@@ -195,7 +237,7 @@ export default function ChampionGrid({
           ) : (
             <p className="text-xs text-slate-400">
               {isDraftDone
-                ? 'Use Undo to adjust picks or Reset Game to start a new draft.'
+                ? 'Game complete. Advance to Next Game, Undo, or Reset.'
                 : 'Click a champion to preview, then Lock In (or double-click).'}
             </p>
           )}
@@ -208,6 +250,7 @@ export default function ChampionGrid({
           className={`shrink-0 rounded-lg border px-5 py-2.5 text-sm font-extrabold tracking-wide transition ${getLockButtonStyle(
             currentTurn,
             !canLockIn,
+            isBotTurn,
           )}`}
         >
           {lockButtonLabel}
